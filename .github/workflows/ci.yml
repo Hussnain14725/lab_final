@@ -1,0 +1,93 @@
+name: CI - build and test
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}   # empty when the secret is not configured
+      # retry dependency downloads if Maven Central has a hiccup
+      MAVEN_ARGS: -B -ntp -Daether.connector.http.retryHandler.count=5 -Daether.connector.http.retryHandler.requestSentEnabled=true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: Q1-EventRegistration
+            jar: registration/target/event-registration.jar
+            app: Q1-EventRegistration/registration/src/main/java/**/app/*.java
+          - project: Q2-ResumeScreening
+            jar: target/resume-screening-2.0.0.jar
+            app: Q2-ResumeScreening/src/main/java/**/app/*.java
+          - project: Q3-MedicalReportAnalysis
+            jar: target/medical-report-analysis-1.0.0.jar
+            app: Q3-MedicalReportAnalysis/src/main/java/**/app/*.java
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # full history, needed by SonarCloud
+
+      # Older feature branches do not contain every project yet: skip instead of failing.
+      - name: Check which parts of the project exist on this branch
+        id: check
+        working-directory: .
+        run: |
+          if [ -f "${{ matrix.project }}/pom.xml" ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; echo "::notice::${{ matrix.project }} is not on this branch yet - skipped"; fi
+          if [ -n "${{ hashFiles(matrix.app) }}" ]; then echo "app=true" >> "$GITHUB_OUTPUT"; else echo "app=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Set up JDK 17
+        if: steps.check.outputs.present == 'true'
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      # one command: compile -> unit tests -> package -> integration tests -> coverage
+      #              -> PMD rules + copy-paste detection (the build fails on any violation)
+      - name: Build, test, package and static analysis (mvn verify)
+        if: steps.check.outputs.present == 'true'
+        run: mvn verify
+
+      - name: Run the demo
+        if: steps.check.outputs.present == 'true' && steps.check.outputs.app == 'true'
+        run: java -jar ${{ matrix.jar }}
+
+      - name: SonarCloud analysis
+        if: steps.check.outputs.present == 'true' && env.SONAR_TOKEN != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >
+          mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+          -Dsonar.host.url=https://sonarcloud.io
+          -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+
+      - name: Upload test and quality reports
+        if: always() && steps.check.outputs.present == 'true'
+        uses: actions/upload-artifact@v5
+        with:
+          name: reports-${{ matrix.project }}
+          path: |
+            ${{ matrix.project }}/**/target/surefire-reports/
+            ${{ matrix.project }}/**/target/failsafe-reports/
+            ${{ matrix.project }}/**/target/site/
+            ${{ matrix.project }}/**/target/pmd.xml
+          if-no-files-found: ignore
+
+      - name: Upload runnable jar
+        if: steps.check.outputs.present == 'true' && steps.check.outputs.app == 'true'
+        uses: actions/upload-artifact@v5
+        with:
+          name: jar-${{ matrix.project }}
+          path: ${{ matrix.project }}/${{ matrix.jar }}

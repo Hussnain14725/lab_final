@@ -1,0 +1,46 @@
+Dec 21, 2026 9:59:17 AM edu.scd.resume.service.ResumeScreeningService screenAll
+WARNING: Skipping invalid application C3: Unsupported resume format: 'sara.exe' (allowed: pdf, docx, txt)
+Dec 21, 2026 9:59:17 AM edu.scd.resume.service.ResumeScreeningService screenAll
+WARNING: Skipping invalid application C4: Invalid candidate: name is required; valid email is required; phone must have 10-15 digits
+Dec 21, 2026 9:59:17 AM edu.scd.resume.service.ResumeScreeningService screenAll
+WARNING: Skipping invalid application C5: Resume is missing the 'experience' section
+Dec 21, 2026 9:59:17 AM edu.scd.resume.service.ResumeScreeningService screenAll
+WARNING: Skipping invalid application C6: Resume is empty
+Dec 21, 2026 9:59:17 AM edu.scd.resume.service.ResumeScreeningService evaluate
+WARNING: AI evaluation failed for C7
+edu.scd.resume.exception.AiEvaluationException: AI model received no skills to evaluate
+	at edu.scd.resume.evaluation.KeywordAiEvaluator.evaluate(KeywordAiEvaluator.java:16)
+	at edu.scd.resume.service.ResumeScreeningService.evaluate(ResumeScreeningService.java:102)
+	at edu.scd.resume.service.ResumeScreeningService.screen(ResumeScreeningService.java:74)
+	at edu.scd.resume.service.ResumeScreeningService.screenAll(ResumeScreeningService.java:86)
+	at edu.scd.resume.app.ResumeScreeningApp.main(ResumeScreeningApp.java:40)
+
+
+================= SCREENING RESULTS =================
+C1   SHORTLISTED    score= 90  rules=90, ai=0.90
+C2   REJECTED       score= 17  rules=20, ai=0.04
+C3   INVALID        score=  0  Unsupported resume format: 'sara.exe' (allowed: pdf, docx, txt)
+C4   INVALID        score=  0  Invalid candidate: name is required; valid email is required; phone must have 10-15 digits
+C5   INVALID        score=  0  Resume is missing the 'experience' section
+C6   INVALID        score=  0  Resume is empty
+C7   MANUAL_REVIEW  score= 50  AI evaluation failed: AI model received no skills to evaluate
+
+==================== AUDIT TRAIL ====================
+2026-12-21T04:59:17.466379300Z | C1 | RECEIVED | ayesha.pdf
+2026-12-21T04:59:17.476981500Z | C1 | PARSED | 5 skills, 6 yrs, MS
+2026-12-21T04:59:17.487503400Z | C1 | SHORTLISTED | score=90 (rules=90, ai=0.90)
+2026-12-21T04:59:17.487503400Z | C2 | RECEIVED | bilal.docx
+2026-12-21T04:59:17.487503400Z | C2 | PARSED | 2 skills, 1 yrs, BS
+2026-12-21T04:59:17.487503400Z | C2 | REJECTED | score=17 (rules=20, ai=0.04)
+2026-12-21T04:59:17.487503400Z | C3 | RECEIVED | sara.exe
+2026-12-21T04:59:17.491743Z | C3 | REJECTED_INVALID | UnsupportedFileFormatException: Unsupported resume format: 'sara.exe' (allowed: pdf, docx, txt)
+2026-12-21T04:59:17.502397Z | C4 | RECEIVED | x.pdf
+2026-12-21T04:59:17.503399300Z | C4 | REJECTED_INVALID | InvalidCandidateException: Invalid candidate: name is required; valid email is required; phone must have 10-15 digits
+2026-12-21T04:59:17.503399300Z | C5 | RECEIVED | usman.txt
+2026-12-21T04:59:17.503399300Z | C5 | REJECTED_INVALID | IncompleteResumeException: Resume is missing the 'experience' section
+2026-12-21T04:59:17.503399300Z | C6 | RECEIVED | hina.pdf
+2026-12-21T04:59:17.503399300Z | C6 | REJECTED_INVALID | IncompleteResumeException: Resume is empty
+2026-12-21T04:59:17.504419Z | C7 | RECEIVED | omar.pdf
+2026-12-21T04:59:17.504419Z | C7 | PARSED | 0 skills, 4 yrs, PHD
+2026-12-21T04:59:17.504419Z | C7 | AI_FAILED | AI model received no skills to evaluate
+2026-12-21T04:59:17.504419Z | C7 | MANUAL_REVIEW | score=50 (AI evaluation failed: AI model received no skills to evaluate)

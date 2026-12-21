@@ -1,0 +1,103 @@
+Submitting 87 registration requests with 6 producers and 4 consumers...
+
+[consumer-2] P4    -> CLOUD-201 : CONFIRMED
+[consumer-3] P4    -> SEC-301   : CONFIRMED
+[consumer-3] P5    -> SEC-301   : CONFIRMED
+[consumer-4] P1    -> SEC-301   : CONFIRMED
+[consumer-4] P6    -> CLOUD-201 : CONFIRMED
+[consumer-4] P7    -> CLOUD-201 : CONFIRMED
+[consumer-1] P1    -> CLOUD-201 : CONFIRMED
+[consumer-4] P7    -> SEC-301   : CONFIRMED
+[consumer-3] P6    -> AI-101    : CONFIRMED
+[consumer-2] P5    -> AI-101    : CONFIRMED
+[consumer-3] P8    -> AI-101    : CONFIRMED
+[consumer-4] P8    -> SEC-301   : CONFIRMED
+[consumer-1] P7    -> CLOUD-201 : DUPLICATE
+[consumer-4] P10   -> CLOUD-201 : CONFIRMED
+[consumer-3] P9    -> CLOUD-201 : CONFIRMED
+[consumer-2] P9    -> AI-101    : CONFIRMED
+[consumer-3] P11   -> SEC-301   : SESSION_FULL
+[consumer-4] P2    -> SEC-301   : SESSION_FULL
+[consumer-1] P10   -> SEC-301   : SESSION_FULL
+[consumer-4] P3    -> AI-101    : CONFIRMED
+[consumer-3] P11   -> AI-101    : CONFIRMED
+[consumer-2] P12   -> AI-101    : CONFIRMED
+[consumer-3] P13   -> CLOUD-201 : CONFIRMED
+[consumer-4] P12   -> CLOUD-201 : CONFIRMED
+[consumer-1] P2    -> AI-101    : CONFIRMED
+[consumer-4] P14   -> SEC-301   : SESSION_FULL
+[consumer-3] P13   -> SEC-301   : SESSION_FULL
+[consumer-2] P3    -> CLOUD-201 : CONFIRMED
+[consumer-3] P15   -> AI-101    : CONFIRMED
+[consumer-4] P14   -> SEC-301   : SESSION_FULL
+[consumer-1] P14   -> AI-101    : CONFIRMED
+[consumer-1] P17   -> SEC-301   : SESSION_FULL
+[consumer-4] P16   -> SEC-301   : SESSION_FULL
+[consumer-3] P16   -> CLOUD-201 : CONFIRMED
+[consumer-2] P15   -> CLOUD-201 : CONFIRMED
+[consumer-3] P18   -> CLOUD-201 : CONFIRMED
+[consumer-4] P18   -> AI-101    : SESSION_FULL
+[consumer-1] P17   -> AI-101    : SESSION_FULL
+[consumer-4] P20   -> SEC-301   : SESSION_FULL
+[consumer-4] P21   -> AI-101    : SESSION_FULL
+[consumer-4] P21   -> CLOUD-201 : CONFIRMED
+[consumer-3] P19   -> SEC-301   : SESSION_FULL
+[consumer-2] P19   -> CLOUD-201 : CONFIRMED
+[consumer-3] P22   -> CLOUD-201 : CONFIRMED
+[consumer-4] P21   -> AI-101    : SESSION_FULL
+[consumer-1] P20   -> AI-101    : SESSION_FULL
+[consumer-4] P23   -> AI-101    : SESSION_FULL
+[consumer-3] P23   -> SEC-301   : SESSION_FULL
+[consumer-2] P22   -> SEC-301   : SESSION_FULL
+[consumer-3] P25   -> CLOUD-201 : SESSION_FULL
+[consumer-4] P24   -> CLOUD-201 : SESSION_FULL
+[consumer-1] P24   -> AI-101    : SESSION_FULL
+[consumer-4] P26   -> AI-101    : SESSION_FULL
+[consumer-3] P26   -> SEC-301   : SESSION_FULL
+[consumer-2] P25   -> SEC-301   : SESSION_FULL
+[consumer-3] P28   -> CLOUD-201 : SESSION_FULL
+[consumer-4] P27   -> CLOUD-201 : SESSION_FULL
+[consumer-1] P27   -> AI-101    : SESSION_FULL
+[consumer-4] P29   -> SEC-301   : SESSION_FULL
+[consumer-3] P31   -> CLOUD-201 : SESSION_FULL
+[consumer-2] P28   -> SEC-301   : SESSION_FULL
+[consumer-3] P30   -> CLOUD-201 : SESSION_FULL
+[consumer-4] P30   -> AI-101    : SESSION_FULL
+[consumer-1] P29   -> AI-101    : SESSION_FULL
+[consumer-1] P32   -> AI-101    : SESSION_FULL
+[consumer-1] P33   -> AI-101    : SESSION_FULL
+[consumer-4] P32   -> SEC-301   : SESSION_FULL
+[consumer-3] P28   -> CLOUD-201 : SESSION_FULL
+[consumer-2] P31   -> SEC-301   : SESSION_FULL
+[consumer-3] P34   -> SEC-301   : SESSION_FULL
+[consumer-4] P34   -> CLOUD-201 : SESSION_FULL
+[consumer-1] P33   -> CLOUD-201 : SESSION_FULL
+[consumer-4] P35   -> SEC-301   : SESSION_FULL
+[consumer-3] P35   -> AI-101    : SESSION_FULL
+[consumer-2] P35   -> SEC-301   : SESSION_FULL
+[consumer-3] P37   -> CLOUD-201 : SESSION_FULL
+[consumer-4] P36   -> CLOUD-201 : SESSION_FULL
+[consumer-1] P36   -> AI-101    : SESSION_FULL
+[consumer-4] P38   -> AI-101    : SESSION_FULL
+[consumer-3] P38   -> SEC-301   : SESSION_FULL
+[consumer-2] P37   -> SEC-301   : SESSION_FULL
+[consumer-3] P40   -> CLOUD-201 : SESSION_FULL
+[consumer-4] P39   -> CLOUD-201 : SESSION_FULL
+[consumer-4] P1    -> NOPE-404  : UNKNOWN_SESSION
+[consumer-1] P39   -> AI-101    : SESSION_FULL
+[consumer-3] P999  -> AI-101    : UNKNOWN_PARTICIPANT
+[consumer-2] P40   -> SEC-301   : SESSION_FULL
+
+================ REGISTRATION SUMMARY ================
+CONFIRMED            30
+DUPLICATE            1
+SESSION_FULL         54
+UNKNOWN_PARTICIPANT  1
+UNKNOWN_SESSION      1
+------------------------------------------------------
+SEC-301    Lab: Secure Coding                      5/ 5 seats  (records: 5)
+CLOUD-201  Workshop: Cloud Native Java            15/15 seats  (records: 15)
+AI-101     Keynote: AI in Software Engineering    10/10 seats  (records: 10)
+Total registration records: 30
+
+Total time: 29 ms

@@ -1,11 +1,15 @@
 package edu.scd.eventreg.session;
 
-/** A conference session with a fixed capacity. (TDD stub) */
+import java.util.HashSet;
+import java.util.Set;
+
+/** A conference session with a fixed capacity. */
 public class Session {
 
     private final String id;
     private final String title;
     private final int capacity;
+    private final Set<String> attendees = new HashSet<>();
 
     public Session(String id, String title, int capacity) {
         if (id == null || id.isBlank()) {
@@ -19,12 +23,19 @@ public class Session {
         this.capacity = capacity;
     }
 
-    public SeatReservation reserve(String participantId) {
-        return SeatReservation.RESERVED; // stub: always says yes
+    public synchronized SeatReservation reserve(String participantId) {
+        if (attendees.contains(participantId)) {
+            return SeatReservation.ALREADY_REGISTERED;
+        }
+        if (attendees.size() >= capacity) {
+            return SeatReservation.SESSION_FULL;
+        }
+        attendees.add(participantId);
+        return SeatReservation.RESERVED;
     }
 
-    public int registeredCount() {
-        return 0; // stub
+    public synchronized int registeredCount() {
+        return attendees.size();
     }
 
     public int remainingSeats() {

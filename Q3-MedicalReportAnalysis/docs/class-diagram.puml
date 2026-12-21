@@ -1,0 +1,134 @@
+@startuml class-diagram
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam class {
+  BackgroundColor #FDFDFD
+  BorderColor #555555
+}
+title AI Medical Report Analysis System - class diagram
+
+package "upload" #EAF2FB {
+  class ReportUploadService {
+    - readers : Map<ReportFormat, ReportFormatReader>
+    - sequence : AtomicInteger
+    + upload(patientId, fileName, content) : MedicalReport
+    - detectFormat(fileName) : ReportFormat
+  }
+  interface ReportFormatReader {
+    + format() : ReportFormat
+    + read(content) : Map<String, String>
+  }
+  abstract class AbstractLineReader {
+    + read(content) : Map<String, String>
+    # {abstract} splitLine(line) : String[]
+  }
+  class TxtReportReader
+  class CsvReportReader
+  class Hl7ReportReader
+  class ReportUploadException
+}
+
+package "model" #F4F4F4 {
+  class MedicalReport <<immutable>> {
+    - reportId : String
+    - patientId : String
+    - fileName : String
+    - format : ReportFormat
+    - fields : Map<String, String>
+    + field(name) : Optional<String>
+    + hasField(name) : boolean
+  }
+  class AnalysisResult <<record>> {
+    reportId, patientId, category
+    extracted : Map<String, String>
+    findings : List<String>
+    processedBy : String
+    durationMs : long
+    + needsAttention() : boolean
+  }
+  enum ReportFormat {
+    TXT
+    CSV
+    HL7
+  }
+}
+
+package "analysis" #EAF7EA {
+  interface ReportAnalyzer {
+    + category() : String
+    + supports(report) : boolean
+    + analyze(report) : AnalysisResult
+  }
+  abstract class AbstractReportAnalyzer {
+    - simulatedModelLatency : Duration
+    + analyze(report) : AnalysisResult
+    # {abstract} indicatorFields() : Set<String>
+    # {abstract} fieldsToExtract() : List<String>
+    # {abstract} interpret(extracted) : List<String>
+    # {static} checkRange(name, raw, low, high) : String
+  }
+  class BloodTestAnalyzer
+  class RadiologyAnalyzer
+  class PathologyAnalyzer
+  class UrinalysisAnalyzer <<added later, no other class changed>>
+  class AnalyzerRegistry {
+    - analyzers : List<ReportAnalyzer>
+    + register(analyzer) : AnalyzerRegistry
+    + findFor(report) : Optional<ReportAnalyzer>
+    + categories() : List<String>
+  }
+}
+
+package "processing" #FBF1E6 {
+  class ConcurrentReportProcessor {
+    - pool : ExecutorService
+    + processAll(reports) : List<AnalysisResult>
+    + close()
+  }
+}
+
+package "result" #F5EAFB {
+  class ResultRepository {
+    - results : ConcurrentHashMap<String, AnalysisResult>
+    + save(result)
+    + find(reportId) : Optional<AnalysisResult>
+    + countByCategory() : Map<String, Long>
+    + needingAttention() : List<AnalysisResult>
+  }
+}
+
+package "app" {
+  class MedicalReportApp {
+    + {static} main(args)
+  }
+}
+
+ReportFormatReader <|.. AbstractLineReader
+AbstractLineReader <|-- TxtReportReader
+AbstractLineReader <|-- CsvReportReader
+AbstractLineReader <|-- Hl7ReportReader
+ReportUploadService o--> "3" ReportFormatReader
+ReportUploadService ..> MedicalReport : creates
+ReportUploadService ..> ReportUploadException : throws
+MedicalReport --> ReportFormat
+
+ReportAnalyzer <|.. AbstractReportAnalyzer
+AbstractReportAnalyzer <|-- BloodTestAnalyzer
+AbstractReportAnalyzer <|-- RadiologyAnalyzer
+AbstractReportAnalyzer <|-- PathologyAnalyzer
+AbstractReportAnalyzer <|-- UrinalysisAnalyzer
+AnalyzerRegistry o--> "*" ReportAnalyzer
+ReportAnalyzer ..> MedicalReport : reads
+ReportAnalyzer ..> AnalysisResult : produces
+
+ConcurrentReportProcessor --> AnalyzerRegistry
+ConcurrentReportProcessor --> ResultRepository
+ResultRepository o--> "*" AnalysisResult
+
+MedicalReportApp ..> ReportUploadService
+MedicalReportApp ..> AnalyzerRegistry
+MedicalReportApp ..> ConcurrentReportProcessor
+@enduml

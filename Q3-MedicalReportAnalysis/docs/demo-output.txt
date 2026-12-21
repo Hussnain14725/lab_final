@@ -1,0 +1,43 @@
+=== Uploading reports ===
+Uploaded R-001  cbc_ali.txt        format=TXT
+Uploaded R-002  cbc_sara.csv       format=CSV
+Uploaded R-003  cbc_omar.hl7       format=HL7
+Uploaded R-004  xray_chest.txt     format=TXT
+Uploaded R-005  ct_head.csv        format=CSV
+Uploaded R-006  mri_knee.txt       format=TXT
+Uploaded R-007  biopsy_breast.txt  format=TXT
+Uploaded R-008  biopsy_skin.csv    format=CSV
+Uploaded R-009  urine.txt          format=TXT
+Uploaded R-010  ecg.txt            format=TXT
+Upload rejected: Unsupported report format: scan.jpg
+
+Registered categories: [BLOOD_TEST, RADIOLOGY, PATHOLOGY, URINALYSIS]
+
+=== Processing 10 reports concurrently on 4 threads ===
+[analyzer-1] R-001 BLOOD_TEST     408 ms  [ABNORMAL: hemoglobin low (10.9, normal 12.0-17.5), OK: wbc 7.2, OK: platelets 260]
+[analyzer-2] R-002 BLOOD_TEST     408 ms  [OK: hemoglobin 14.1, ABNORMAL: wbc high (12.8, normal 4.0-11.0), OK: platelets 300]
+[analyzer-3] R-003 BLOOD_TEST     407 ms  [OK: hemoglobin 13.5, OK: wbc 6.0, OK: platelets 210]
+[analyzer-4] R-004 RADIOLOGY      407 ms  [ABNORMAL: imaging shows opacity]
+[analyzer-3] R-005 RADIOLOGY      402 ms  [OK: no abnormal imaging terms]
+[analyzer-4] R-006 RADIOLOGY      402 ms  [ABNORMAL: imaging shows effusion]
+[analyzer-2] R-007 PATHOLOGY      402 ms  [ALERT: malignancy reported, urgent oncology referral, INFO: grade 2]
+[analyzer-1] R-008 PATHOLOGY      402 ms  [OK: no malignancy reported]
+[analyzer-1] R-009 URINALYSIS     401 ms  [ABNORMAL: ph high (8.5, normal 4.5-8.0), ABNORMAL: protein in urine]
+[analyzer-3] R-010 UNCLASSIFIED     0 ms  [WARNING: no analyzer for this report]
+
+=== Results by category ===
+BLOOD_TEST     3
+PATHOLOGY      2
+RADIOLOGY      3
+UNCLASSIFIED   1
+URINALYSIS     1
+
+=== Reports needing attention ===
+R-001 (BLOOD_TEST, patient PT-01): [ABNORMAL: hemoglobin low (10.9, normal 12.0-17.5), OK: wbc 7.2, OK: platelets 260]
+R-002 (BLOOD_TEST, patient PT-02): [OK: hemoglobin 14.1, ABNORMAL: wbc high (12.8, normal 4.0-11.0), OK: platelets 300]
+R-004 (RADIOLOGY, patient PT-04): [ABNORMAL: imaging shows opacity]
+R-006 (RADIOLOGY, patient PT-06): [ABNORMAL: imaging shows effusion]
+R-007 (PATHOLOGY, patient PT-07): [ALERT: malignancy reported, urgent oncology referral, INFO: grade 2]
+R-009 (URINALYSIS, patient PT-09): [ABNORMAL: ph high (8.5, normal 4.5-8.0), ABNORMAL: protein in urine]
+
+Sequential (1 thread): 3693 ms | Concurrent (4 threads): 1220 ms | speed-up x3.0
